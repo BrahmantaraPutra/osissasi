@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OSISSASI — Tautan Resmi</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
   :root{--biru:#2563EB;--kuning:#FBBF24;--bg:#FAFAF7;--kartu:#fff;--teks:#1F2937;--redup:#5b6170;--garis:#E2E3E0;--lembut:#EEF0FF}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -23,7 +24,7 @@
   .utama{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
   .daftar{display:grid;gap:12px}
   .kartu{position:relative;display:flex;align-items:stretch;background:var(--kartu);border:2px solid var(--garis);border-radius:16px;transition:transform .15s,box-shadow .15s,border-color .15s;animation:muncul .4s both;animation-delay:calc(var(--i)*40ms)}
-  @keyframes muncul{from{opacity:0;translate:0 12px}}
+  @keyframes muncul{from{translate:0 12px}}
   .kartu:hover{transform:translateY(-3px);border-color:var(--biru);box-shadow:0 10px 24px #2563eb22}
   .kartu:active{transform:scale(.98)}
   .kartu a{flex:1;display:flex;align-items:center;gap:12px;padding:14px;color:inherit;text-decoration:none;min-width:0;min-height:76px}
@@ -81,7 +82,7 @@
 <div class="wadah">
   <div class="samping">
     <header>
-      <div class="logo" id="logo">OSIS</div>
+      <div class="logo"><img src="image/osis.webp" alt="Logo OSIS" width="82" height="82" fetchpriority="high"></div>
       <h1>OSISSASI</h1>
       <p>Semua akun resmi OSIS dan Sekbid</p>
     </header>
@@ -98,23 +99,26 @@
 <div id="toast" role="status"></div>
 
 <script>
-const LOGO_OSIS = "image/osis.png";
+// ====== ISI DI SINI ======
+// url  : link akun asli, contoh "https://instagram.com/namaakun"
+// logo : nama file gambar (opsional), contoh "sekbid1.png"
 const UTAMA = [
-  { nama: "Instagram OSISSASI", ikon: "📸", url: "https://www.instagram.com/osissasi?gwpx=OXQycGQwa3h3NDZ4", logo: "image/ig.jpg" },
-  { nama: "TikTok OSISSASI",    ikon: "🎵", url: "https://www.tiktok.com/@osis.sasi?_r=1&_t=ZS-9CZOyKaEKYi", logo: "image/tiktok.jpg" },
+  { nama: "Instagram OSISSASI", ikon: "📸", url: "https://www.instagram.com/osissasi?gwpx=OXQycGQwa3h3NDZ4", logo: "image/ig.webp" },
+  { nama: "TikTok OSISSASI",    ikon: "🎵", url: "https://www.tiktok.com/@osis.sasi?_r=1&_t=ZS-9CZOyKaEKYi", logo: "image/tiktok.webp" },
 ];
 const SEKBID = [
-  { ikon: "🕌", bidang: "Pembinaan Ketaqwaan Terhadap Tuhan Yang Maha Esa", url: "https://www.instagram.com/osissekbid1?knvt=MXF4NTE4ZWUxN3J4aQ==", logo: "image/1.png" },
-  { ikon: "🤝", bidang: "Pembinaan Budi Pekerti Luhur atau Akhlak Mulia", url: "https://www.instagram.com/osissasi_sekbid2?gwpx=MXJwdWF2dzNiM2ZpOA==", logo: "image/2.jpeg" },
-  { ikon: "🇮🇩", bidang: "Bela Negara, Wawasan Kebangsaan dan Kepribadian Unggul", url: "https://www.instagram.com/threebegar_sasi?avpt=N3B4NmlqaDd5ZnJt", logo: "image/3.jpeg" },
-  { ikon: "🏆", bidang: "Pembinaan Prestasi Akademik, Seni dan Olahraga, Sastra dan Budaya sesuai Bakat dan Minat", url: "https://www.instagram.com/osissekbid_4?knvt=Znkwajk2ZGtjdTUy", logo: "image/4.png" },
-  { ikon: "⚖️", bidang: "Pembinaan Demokrasi, Hak Asasi Manusia, Pendidikan Politik, Lingkungan Hidup, Kepekaan dan Toleransi Sosial dalam konteks Masyarakat Plural", url: "https://www.instagram.com/ham.sasi?avpt=dmpuaTFid3pmdXU=", logo: "image/5.jpeg" },
-  { ikon: "🎨", bidang: "Pembinaan Sastra, Kreativitas dan Keterampilan", url: "https://www.instagram.com/artsasi.id?lqvp=c3o4b3poaWlpdDhk", logo: "image/6.jpeg" },
-  { ikon: "💼", bidang: "Pembinaan Keterampilan dan Kewirausahaan", url: "https://www.instagram.com/danussasi?avpt=N2RkNTRseHJmN3l0", logo: "image/7.png" },
-  { ikon: "🏃", bidang: "Pembinaan Kualitas Jasmani, Kesehatan dan Gizi Berbasis Sumber Gizi Yang Terverifikasi", url: "https://www.instagram.com/runtukfamzzz?dmpr=MW1iaHFtY2trcjh5ZQ==", logo: "image/8.jpeg" },
-  { ikon: "💻", bidang: "Pembinaan Teknologi Informasi dan Komunikasi TIK", url: "https://www.instagram.com/ict_sasii?jplx=dTBmZHVsYW1hbnhn", logo: "image/9.jpeg" },
-  { ikon: "🗣️", bidang: "Pembinaan Komunikasi dalam Bahasa Inggris", url: "https://www.instagram.com/sekbidsepuluh.sasi?lqvp=MXI5NGpwYXJoOHoxaw==", logo: "image/10.png" },
+  { ikon: "🕌", bidang: "Pembinaan Ketaqwaan Terhadap Tuhan Yang Maha Esa", url: "https://www.instagram.com/osissekbid1?knvt=MXF4NTE4ZWUxN3J4aQ==", logo: "image/1.webp" },
+  { ikon: "🤝", bidang: "Pembinaan Budi Pekerti Luhur atau Akhlak Mulia", url: "https://www.instagram.com/osissasi_sekbid2?gwpx=MXJwdWF2dzNiM2ZpOA==", logo: "image/2.webp" },
+  { ikon: "🇮🇩", bidang: "Bela Negara, Wawasan Kebangsaan dan Kepribadian Unggul", url: "https://www.instagram.com/threebegar_sasi?avpt=N3B4NmlqaDd5ZnJt", logo: "image/3.webp" },
+  { ikon: "🏆", bidang: "Pembinaan Prestasi Akademik, Seni dan Olahraga, Sastra dan Budaya sesuai Bakat dan Minat", url: "https://www.instagram.com/osissekbid_4?knvt=Znkwajk2ZGtjdTUy", logo: "image/4.webp" },
+  { ikon: "⚖️", bidang: "Pembinaan Demokrasi, Hak Asasi Manusia, Pendidikan Politik, Lingkungan Hidup, Kepekaan dan Toleransi Sosial dalam konteks Masyarakat Plural", url: "https://www.instagram.com/ham.sasi?avpt=dmpuaTFid3pmdXU=", logo: "image/5.webp" },
+  { ikon: "🎨", bidang: "Pembinaan Sastra, Kreativitas dan Keterampilan", url: "https://www.instagram.com/artsasi.id?lqvp=c3o4b3poaWlpdDhk", logo: "image/6.webp" },
+  { ikon: "💼", bidang: "Pembinaan Keterampilan dan Kewirausahaan", url: "https://www.instagram.com/danussasi?avpt=N2RkNTRseHJmN3l0", logo: "image/7.webp" },
+  { ikon: "🏃", bidang: "Pembinaan Kualitas Jasmani, Kesehatan dan Gizi Berbasis Sumber Gizi Yang Terverifikasi", url: "https://www.instagram.com/runtukfamzzz?dmpr=MW1iaHFtY2trcjh5ZQ==", logo: "image/8.webp" },
+  { ikon: "💻", bidang: "Pembinaan Teknologi Informasi dan Komunikasi TIK", url: "https://www.instagram.com/ict_sasii?jplx=dTBmZHVsYW1hbnhn", logo: "image/9.webp" },
+  { ikon: "🗣️", bidang: "Pembinaan Komunikasi dalam Bahasa Inggris", url: "https://www.instagram.com/sekbidsepuluh.sasi?lqvp=MXI5NGpwYXJoOHoxaw==", logo: "image/10.webp" },
 ].map((s, i) => ({ ...s, nama: "Sekbid " + (i + 1) }));
+// =========================
 
 let timer;
 function toast(pesan) {
@@ -139,7 +143,7 @@ function buat(a, i) {
   const el = document.createElement("div");
   el.className = "kartu";
   el.style.setProperty("--i", i);
-  el.innerHTML = `<a href="#"><span class="ikon">${a.logo ? `<img src="${a.logo}" alt="">` : a.ikon}</span>
+  el.innerHTML = `<a href="#"><span class="ikon">${a.logo ? `<img src="${a.logo}" alt="" width="46" height="46" decoding="async" loading="${a.bidang && i > 2 ? "lazy" : "eager"}">` : a.ikon}</span>
     <span><b>${a.nama}</b><small>${a.bidang || ""}</small></span></a>
     <button class="bagikan" type="button" aria-label="Bagikan ${a.nama}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>`;
   const link = el.querySelector("a");
@@ -152,7 +156,6 @@ function buat(a, i) {
 document.getElementById("utama").append(...UTAMA.map(buat));
 const kartu = SEKBID.map(buat);
 document.getElementById("sekbid").append(...kartu);
-if (LOGO_OSIS) document.getElementById("logo").innerHTML = `<img src="${LOGO_OSIS}" alt="Logo OSIS">`;
 </script>
 </body>
 </html>
