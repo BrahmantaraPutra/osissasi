@@ -51,14 +51,14 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
   /* ===== Penerapan warna ===== */
-  :root{--biru:#3f22ec;--kuning:#dff700;--bg:#FDF7FB;--teks:#18132B;--redup:#4A4363;--garis:#E9D8E4;--lembut:#F4B5DE}
+  :root{--biru:#fa58a7;--kuning:#dff700;--bg:#FDF7FB;--teks:#18132B;--redup:#4A4363;--garis:#E9D8E4;--lembut:#F4B5DE}
   .h1{background:#efca6273}
   .h2{background:#03e29d59;border-radius:24px;rotate:12deg}
   .logo{border-color:var(--kuning);background:var(--lembut)}
   .daftar .bagikan:hover{background:var(--lembut);color:var(--biru)}
   .daftar .ikon{background:#F9ECF5;border:1px solid var(--garis)}
   .utama .kartu{border-width:2px}
-  .utama .kartu:first-child{background:var(--biru);border-color:var(--biru)}
+  .utama .kartu:first-child{background:#fa58a7;border-color:var(--biru)}
   .utama .kartu:first-child:hover{border-color:var(--kuning)}
   .utama .kartu:first-child .ikon{background:var(--lembut)}
   .utama .kartu:last-child{background:#dff700;border-color:#dff700;color:#0B2520}
@@ -76,6 +76,23 @@
   .daftar .bagikan{border-left-color:var(--biru)}
   .daftar .bagikan:hover{background:var(--biru);color:#fff}
   .logo img{object-fit:contain;padding:6px;background:#fff}
+
+  /* ===== Warna tiap sekbid: --g garis & hover, --t teks ===== */
+  .daftar .kartu:nth-child(1){--g:#FF6B00;--t:#C45D14;--h:#18132B}
+  .daftar .kartu:nth-child(2){--g:#3F23EB;--t:#19097F;--h:#fff}
+  .daftar .kartu:nth-child(3){--g:#FF00FF;--t:#CB13A3;--h:#fff}
+  .daftar .kartu:nth-child(4){--g:#8C3AA2;--t:#4F0863;--h:#fff}
+  .daftar .kartu:nth-child(5){--g:#F0C962;--t:#D1833A;--h:#18132B}
+  .daftar .kartu:nth-child(6){--g:#FC58A9;--t:#D12E7D;--h:#18132B}
+  .daftar .kartu:nth-child(7){--g:#CEFF05;--t:#78A408;--h:#18132B}
+  .daftar .kartu:nth-child(8){--g:#04E4B3;--t:#18AC89;--h:#18132B}
+  .daftar .kartu:nth-child(9){--g:#F5B7DF;--t:#CE7BAF;--h:#18132B}
+  .daftar .kartu:nth-child(10){--g:#05A7BB;--t:#137E8A;--h:#18132B}
+  .daftar .kartu,.daftar .kartu:hover{border-color:var(--g);color:var(--t)}
+  .daftar .kartu:hover{box-shadow:5px 6px 0 var(--g)}
+  .daftar .kartu small,.daftar .bagikan{color:var(--t)}
+  .daftar .bagikan{border-left-color:var(--g)}
+  .daftar .bagikan:hover{background:var(--g);color:var(--h)}
 </style>
 </head>
 <body>
