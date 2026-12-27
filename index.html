@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSISSASI — Tautan Resmi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--biru:#2563EB;--kuning:#FBBF24;--bg:#FAFAF7;--kartu:#fff;--teks:#1F2937;--redup:#5b6170;--garis:#E2E3E0;--lembut:#EEF0FF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--teks);min-height:100vh;overflow-x:hidden}
+  .hiasan{position:fixed;border-radius:50%;z-index:-1;animation:gerak 9s ease-in-out infinite alternate}
+  .h1{width:220px;height:220px;background:#FFEFD4;top:-70px;right:-70px}
+  .h2{width:180px;height:180px;background:var(--lembut);bottom:-40px;left:-70px;animation-delay:-4s}
+  @keyframes gerak{to{transform:translate(12px,22px)}}
+  .wadah{max-width:560px;margin:auto;padding:28px 16px 40px;display:grid;gap:28px}
+  header{text-align:center}
+  .logo{width:88px;height:88px;margin:0 auto 12px;border-radius:50%;border:3px solid var(--kuning);background:var(--lembut);display:grid;place-items:center;font-weight:800;color:var(--biru);overflow:hidden}
+  .logo img,.ikon img{width:100%;height:100%;object-fit:cover}
+  h1{font-size:26px;font-weight:800}
+  header p{color:var(--redup);font-size:14px;margin-top:4px}
+  h2{font-size:16px;margin-bottom:10px}
+  .utama{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+  .daftar{display:grid;gap:12px}
+  .kartu{position:relative;display:flex;align-items:stretch;background:var(--kartu);border:2px solid var(--garis);border-radius:16px;transition:transform .15s,box-shadow .15s,border-color .15s;animation:muncul .4s both;animation-delay:calc(var(--i)*40ms)}
+  @keyframes muncul{from{opacity:0;translate:0 12px}}
+  .kartu:hover{transform:translateY(-3px);border-color:var(--biru);box-shadow:0 10px 24px #2563eb22}
+  .kartu:active{transform:scale(.98)}
+  .kartu a{flex:1;display:flex;align-items:center;gap:12px;padding:14px;color:inherit;text-decoration:none;min-width:0;min-height:76px}
+  .ikon{flex:none;width:46px;height:46px;border-radius:12px;background:var(--lembut);display:grid;place-items:center;font-size:22px;overflow:hidden;transition:rotate .2s}
+  .kartu:hover .ikon{rotate:-6deg}
+  .kartu b{display:block;font-size:15px}
+  .kartu small{display:block;font-size:13px;color:var(--redup);line-height:1.4}
+  .bagikan{flex:none;width:48px;border:0;border-left:1px solid var(--garis);background:none;color:var(--redup);display:grid;place-items:center;cursor:pointer;border-radius:0 14px 14px 0}
+  .bagikan:hover{background:var(--lembut);color:var(--biru)}
+  .utama .kartu{background:var(--biru);border-color:var(--biru);color:#fff}
+  .utama .kartu:hover{border-color:var(--kuning)}
+  .utama a{flex-direction:column;justify-content:center;text-align:center;gap:8px}
+  .utama .ikon{background:#ffffff26}
+  .utama small{display:none}
+  .utama .bagikan{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;border-radius:10px;color:#fff}
+  .utama .bagikan:hover{background:#ffffff26;color:#fff}
+  :focus-visible{outline:3px solid var(--kuning);outline-offset:2px}
+  footer{text-align:center;font-size:12px;color:var(--redup)}
+  #toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;background:var(--teks);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
+  #toast.tampil{opacity:1;translate:-50% 0}
+  [hidden]{display:none!important}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* ===== Penerapan warna ===== */
+  :root{--biru:#3f22ec;--kuning:#dff700;--bg:#FDF7FB;--teks:#18132B;--redup:#4A4363;--garis:#E9D8E4;--lembut:#F4B5DE}
+  .h1{background:#efca6273}
+  .h2{background:#03e29d59;border-radius:24px;rotate:12deg}
+  .logo{border-color:var(--kuning);background:var(--lembut)}
+  .daftar .bagikan:hover{background:var(--lembut);color:var(--biru)}
+  .daftar .ikon{background:#F9ECF5;border:1px solid var(--garis)}
+  .utama .kartu{border-width:2px}
+  .utama .kartu:first-child{background:var(--biru);border-color:var(--biru)}
+  .utama .kartu:first-child:hover{border-color:var(--kuning)}
+  .utama .kartu:first-child .ikon{background:var(--lembut)}
+  .utama .kartu:last-child{background:#dff700;border-color:#dff700;color:#0B2520}
+  .utama .kartu:last-child:hover{border-color:var(--biru)}
+  .utama .kartu:last-child .ikon{background:var(--kuning)}
+  .utama .kartu:last-child .bagikan{color:#0B2520}
+  :focus-visible{outline-color:var(--biru)}
+
+  /* ===== Kartu sekbid ===== */
+  .daftar .kartu{border-width:2px;border-color:var(--biru);color:#160a5c}
+  .daftar .kartu small,.daftar .bagikan{color:#160a5c}
+  .daftar .kartu:hover{box-shadow:5px 6px 0 var(--biru)}
+  .daftar .kartu{background:#fff}
+  .daftar .ikon{background:#fff;border:0}
+  .daftar .bagikan{border-left-color:var(--biru)}
+  .daftar .bagikan:hover{background:var(--biru);color:#fff}
+  .logo img{object-fit:contain;padding:6px;background:#fff}
+</style>
+</head>
+<body>
+<div class="hiasan h1"></div><div class="hiasan h2"></div>
+
+<div class="wadah">
+  <div class="samping">
+    <header>
+      <div class="logo" id="logo">OSIS</div>
+      <h1>OSISSASI</h1>
+      <p>Semua akun resmi OSIS dan Sekbid</p>
+    </header>
+    <div class="utama" id="utama"></div>
+  </div>
+
+  <main>
+    <h2>Seksi Bidang</h2>
+    <div class="daftar" id="sekbid"></div>
+  </main>
+
+  <footer>© 2026 OSISSASI — OSIS SMAN 1 SINDANG INDRAMAYU</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const LOGO_OSIS = "image/osis.png";
+const UTAMA = [
+  { nama: "Instagram OSISSASI", ikon: "📸", url: "https://www.instagram.com/osissasi?gwpx=OXQycGQwa3h3NDZ4", logo: "image/ig.jpg" },
+  { nama: "TikTok OSISSASI",    ikon: "🎵", url: "https://www.tiktok.com/@osis.sasi?_r=1&_t=ZS-9CZOyKaEKYi", logo: "image/tiktok.jpg" },
+];
+const SEKBID = [
+  { ikon: "🕌", bidang: "Pembinaan Ketaqwaan Terhadap Tuhan Yang Maha Esa", url: "https://www.instagram.com/osissekbid1?knvt=MXF4NTE4ZWUxN3J4aQ==", logo: "image/1.png" },
+  { ikon: "🤝", bidang: "Pembinaan Budi Pekerti Luhur atau Akhlak Mulia", url: "https://www.instagram.com/osissasi_sekbid2?gwpx=MXJwdWF2dzNiM2ZpOA==", logo: "image/2.jpeg" },
+  { ikon: "🇮🇩", bidang: "Bela Negara, Wawasan Kebangsaan dan Kepribadian Unggul", url: "https://www.instagram.com/threebegar_sasi?avpt=N3B4NmlqaDd5ZnJt", logo: "image/3.jpeg" },
+  { ikon: "🏆", bidang: "Pembinaan Prestasi Akademik, Seni dan Olahraga, Sastra dan Budaya sesuai Bakat dan Minat", url: "https://www.instagram.com/osissekbid_4?knvt=Znkwajk2ZGtjdTUy", logo: "image/4.png" },
+  { ikon: "⚖️", bidang: "Pembinaan Demokrasi, Hak Asasi Manusia, Pendidikan Politik, Lingkungan Hidup, Kepekaan dan Toleransi Sosial dalam konteks Masyarakat Plural", url: "https://www.instagram.com/ham.sasi?avpt=dmpuaTFid3pmdXU=", logo: "image/5.jpeg" },
+  { ikon: "🎨", bidang: "Pembinaan Sastra, Kreativitas dan Keterampilan", url: "https://www.instagram.com/artsasi.id?lqvp=c3o4b3poaWlpdDhk", logo: "image/6.jpeg" },
+  { ikon: "💼", bidang: "Pembinaan Keterampilan dan Kewirausahaan", url: "https://www.instagram.com/danussasi?avpt=N2RkNTRseHJmN3l0", logo: "image/7.png" },
+  { ikon: "🏃", bidang: "Pembinaan Kualitas Jasmani, Kesehatan dan Gizi Berbasis Sumber Gizi Yang Terverifikasi", url: "https://www.instagram.com/runtukfamzzz?dmpr=MW1iaHFtY2trcjh5ZQ==", logo: "image/8.jpeg" },
+  { ikon: "💻", bidang: "Pembinaan Teknologi Informasi dan Komunikasi TIK", url: "https://www.instagram.com/ict_sasii?jplx=dTBmZHVsYW1hbnhn", logo: "image/9.jpeg" },
+  { ikon: "🗣️", bidang: "Pembinaan Komunikasi dalam Bahasa Inggris", url: "https://www.instagram.com/sekbidsepuluh.sasi?lqvp=MXI5NGpwYXJoOHoxaw==", logo: "image/10.png" },
+].map((s, i) => ({ ...s, nama: "Sekbid " + (i + 1) }));
+
+let timer;
+function toast(pesan) {
+  const t = document.getElementById("toast");
+  t.textContent = pesan;
+  t.classList.add("tampil");
+  clearTimeout(timer);
+  timer = setTimeout(() => t.classList.remove("tampil"), 1800);
+}
+
+async function bagikan(a) {
+  if (!a.url) return toast("Link belum diisi");
+  try {
+    if (navigator.share) await navigator.share({ title: a.nama, url: a.url });
+    else { await navigator.clipboard.writeText(a.url); toast("Link disalin"); }
+  } catch (e) {
+    if (e.name !== "AbortError") toast("Gagal membagikan link");
+  }
+}
+
+function buat(a, i) {
+  const el = document.createElement("div");
+  el.className = "kartu";
+  el.style.setProperty("--i", i);
+  el.innerHTML = `<a href="#"><span class="ikon">${a.logo ? `<img src="${a.logo}" alt="">` : a.ikon}</span>
+    <span><b>${a.nama}</b><small>${a.bidang || ""}</small></span></a>
+    <button class="bagikan" type="button" aria-label="Bagikan ${a.nama}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>`;
+  const link = el.querySelector("a");
+  if (a.url) Object.assign(link, { href: a.url, target: "_blank", rel: "noopener noreferrer" });
+  else link.onclick = e => { e.preventDefault(); toast("Link belum diisi"); };
+  el.querySelector("button").onclick = () => bagikan(a);
+  return el;
+}
+
+document.getElementById("utama").append(...UTAMA.map(buat));
+const kartu = SEKBID.map(buat);
+document.getElementById("sekbid").append(...kartu);
+if (LOGO_OSIS) document.getElementById("logo").innerHTML = `<img src="${LOGO_OSIS}" alt="Logo OSIS">`;
+</script>
+</body>
+</html>
